@@ -1017,6 +1017,21 @@ def test_manifest_metadata_omits_version_when_absent(tmp_path):
     assert service.manifest.meta.metabase_version == "v56"
 
 
+def test_manifest_masks_source_username_and_secrets(make_service):
+    """The manifest is often committed, so it carries neither the login nor the secrets."""
+    service = make_service(
+        source_session_token="session-token", source_personal_token="personal-token"
+    )
+
+    cli_args = service.manifest.meta.cli_args
+    assert cli_args["source_username"] == "********"
+    assert cli_args["source_password"] == "********"
+    assert cli_args["source_session_token"] == "********"
+    assert cli_args["source_personal_token"] == "********"
+    # Only the manifest copy is masked; the client still signs in with the real login
+    assert service.config.source_username == "test@example.com"
+
+
 def test_client_constructed_from_config(tmp_path):
     """The service wires every credential from the config into the client."""
     config = ExportConfig(

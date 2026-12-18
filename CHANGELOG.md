@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Source username written to the manifest**: `metabase-export` masked the password and tokens in
+  `manifest.json` but wrote `source_username` as is, so a committed export exposed the account's
+  e-mail. It is now masked too. Manifests exported earlier keep the old value until re-exported.
 - **Dashboard questions duplicated on re-import**: Metabase omits dashboard questions from
   `GET /api/collection/:id/items` unless `show_dashboard_questions=true` is passed, so the
   lookup of existing target objects never found them and every conflict strategy created
