@@ -64,10 +64,15 @@ class ExportService:
             A new Manifest object with metadata.
         """
         cli_args = self.config.model_dump()
-        # Redact secrets from the manifest
-        for secret in ["source_password", "source_session_token", "source_personal_token"]:
-            if cli_args.get(secret):
-                cli_args[secret] = "********"
+        # Redact secrets and the login from the manifest, which is often committed
+        for field in [
+            "source_username",
+            "source_password",
+            "source_session_token",
+            "source_personal_token",
+        ]:
+            if cli_args.get(field):
+                cli_args[field] = "********"
 
         # Convert MetabaseVersion enum to string for CLI args
         if "metabase_version" in cli_args:

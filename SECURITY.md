@@ -137,7 +137,7 @@ We will respond within **48 hours** and provide:
 1. **Credential Masking**: Passwords and tokens are automatically masked in:
    - Console output
    - Log files
-   - Export manifest files
+   - Export manifest files (the source username is masked there too)
 
 2. **Environment Variables**: Credentials can be loaded from `.env` files:
    - `.env` is in `.gitignore` by default
